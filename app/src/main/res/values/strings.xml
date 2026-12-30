@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">WhatsApp Sandbox</string>
+    <string name="admin_label">WhatsApp-Sandbox-Verwaltung</string>
+    <string name="admin_description">Verwaltet ausschließlich das separate Android-Arbeitsprofil für WhatsApp Business. Es werden keine Sperr-, Kamera- oder Löschrichtlinien angefordert.</string>
+
+    <string name="status_unsupported_title">Arbeitsprofile nicht unterstützt</string>
+    <string name="status_unsupported_body">Dieser Gerätehersteller oder diese Android-Version stellt keine verwalteten Profile bereit. Die Sandbox kann auf diesem Gerät nicht eingerichtet werden.</string>
+    <string name="status_owned_profile_title">Sandbox aktiv</string>
+    <string name="status_owned_profile_body">Du befindest dich im verwalteten Arbeitsprofil. WhatsApp Business läuft hier mit eigenen App-Daten, getrennt vom persönlichen Profil.</string>
+    <string name="status_foreign_profile_title">Fremdes Arbeitsprofil erkannt</string>
+    <string name="status_foreign_profile_body">Dieses Arbeitsprofil wird nicht von dieser App verwaltet. Eine Übernahme ist nicht möglich. Öffne WhatsApp Business direkt über den Arbeits-Tab deines Launchers.</string>
+    <string name="status_profile_found_title">Arbeitsprofil gefunden</string>
+    <string name="status_profile_found_body">Die Sandbox ist eingerichtet. Installiere oder öffne WhatsApp Business im Arbeitsprofil.</string>
+    <string name="status_setup_title">Sandbox einrichten</string>
+    <string name="status_setup_body">Erstelle ein Android-Arbeitsprofil. Dein persönlicher Telefonspeicher, deine Kontakte und deine anderen Apps bleiben getrennt.</string>
+    <string name="status_whatsapp_ready_title">WhatsApp Business bereit</string>
+    <string name="status_whatsapp_ready_body">Öffne die offizielle App im Arbeitsprofil, um Nachrichten zu lesen und mit Text zu antworten.</string>
+
+    <string name="action_provision">Sandbox einrichten</string>
+    <string name="action_open_whatsapp">WhatsApp Business öffnen</string>
+    <string name="action_open_sandbox">Installation in der Sandbox öffnen</string>
+    <string name="action_install_whatsapp">WhatsApp Business installieren</string>
+    <string name="action_refresh">Status aktualisieren</string>
+
+    <string name="warning_same_account_title">Wichtig bei Verwendung desselben Kontos</string>
+    <string name="warning_same_account_body">Vor der Registrierung mit deiner bisherigen Nummer erstelle ein Backup in WhatsApp Business. Die Registrierung im Arbeitsprofil kann die bisherige Installation abmelden. Der lokale Chatverlauf wird nicht automatisch übertragen; eine Wiederherstellung hängt von WhatsApp, deinem Konto und dem vorhandenen Backup ab.</string>
+
+    <string name="privacy_title">Datenschutz und Funktionsgrenze</string>
+    <string name="privacy_body">Diese App ist kein WhatsApp-Client und nicht offiziell mit WhatsApp verbunden. Sie fordert keine Rechte für Speicher, Kontakte, Nachrichten oder Benachrichtigungen an und kann Chats nicht auslesen. Nachrichten und Textantworten bleiben ausschließlich in der offiziellen WhatsApp-Business-App.</string>
+
+    <string name="setup_steps_title">Einrichtung</string>
+    <string name="setup_step_one">1. Backup in deiner bisherigen WhatsApp-Business-Installation erstellen.</string>
+    <string name="setup_step_two">2. Sandbox einrichten und den Systemdialog bestätigen.</string>
+    <string name="setup_step_three">3. Diese App mit dem Koffer-Symbol im Arbeitsprofil öffnen.</string>
+    <string name="setup_step_four">4. WhatsApp Business über den Play Store installieren und die Nummer registrieren.</string>
+
+    <string name="hint_profile_paused">WhatsApp Business ist installiert, aber nicht startbar. Falls die Sandbox pausiert ist, aktiviere sie im Arbeits-Tab deines Launchers und versuche es erneut.</string>
+    <string name="hint_no_sandbox_app">Öffne diese App mit dem Koffer-Symbol aus dem Arbeits-Tab deines Launchers. Dort kannst du WhatsApp Business installieren.</string>
+    <string name="hint_install_unavailable">Der Play Store ist im Arbeitsprofil nicht verfügbar. Aktiviere ihn in den Arbeitsprofil-Einstellungen und melde dich mit einem dort zulässigen Google-Konto an.</string>
+
+    <string name="feedback_provisioning_accepted">Die Einrichtung wurde vom System angenommen. Öffne danach diese App mit dem Koffer-Symbol im Arbeitsprofil.</string>
+    <string name="feedback_provisioning_cancelled">Die Einrichtung wurde abgebrochen oder vom Gerät nicht zugelassen.</string>
+    <string name="error_provisioning_unavailable">Der Einrichtungsdialog ist auf diesem Gerät nicht verfügbar. Prüfe, ob bereits ein anderes Arbeitsprofil vorhanden ist.</string>
+    <string name="error_open_whatsapp">WhatsApp Business konnte nicht geöffnet werden. Aktualisiere den Status und prüfe, ob das Arbeitsprofil aktiv ist.</string>
+    <string name="error_open_sandbox">Die Sandbox-App konnte nicht geöffnet werden. Öffne sie stattdessen mit dem Koffer-Symbol aus dem App-Launcher.</string>
+    <string name="error_install_whatsapp">Der Play Store konnte nicht geöffnet werden. Prüfe seine Aktivierung und dein Google-Konto im Arbeitsprofil.</string>
+</resources>
