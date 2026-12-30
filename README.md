@@ -42,6 +42,16 @@ Die Debug-APK liegt danach unter `app/build/outputs/apk/debug/app-debug.apk`. F�
 ./gradlew installDebug
 ```
 
+## APK aus GitHub Actions herunterladen
+
+Der Workflow `.github/workflows/android-build.yml` läuft bei Pull Requests, bei Pushes auf `main` und über einen manuellen Start. Nach einem erfolgreichen Lauf findest du die APK so:
+
+1. Im Repository **Actions** öffnen und den Workflow **Android Build** auswählen.
+2. Den gewünschten erfolgreichen Lauf öffnen.
+3. Unter **Artifacts** die Datei `app-debug.apk` herunterladen. Dafür ist eine GitHub-Anmeldung erforderlich.
+
+Das Artifact ist eine Debug-APK zum Testen und nicht für eine Veröffentlichung im Play Store bestimmt. Es bleibt 14 Tage verfügbar.
+
 ## Einrichtung auf dem Gerät
 
 1. App im persönlichen Profil installieren und öffnen.
