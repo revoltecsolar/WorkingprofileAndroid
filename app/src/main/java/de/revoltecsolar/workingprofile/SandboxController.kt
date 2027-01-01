@@ -59,7 +59,7 @@ class SandboxController(context: Context) {
         }
         val intent = Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE).putExtra(
             DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME,
-            SandboxAdminReceiver.component(appContext).flattenToString()
+            SandboxAdminReceiver.component(appContext)
         )
         return intent.takeIf { it.resolveActivity(packageManager) != null }
     }
