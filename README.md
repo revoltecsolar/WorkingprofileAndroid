@@ -57,12 +57,12 @@ Das Artifact ist eine Debug-APK zum Testen und nicht für eine Veröffentlichung
 1. App im persönlichen Profil installieren und öffnen.
 2. In der bisherigen WhatsApp-Business-App ein Backup erstellen.
 3. **Sandbox einrichten** auswählen und dem Android-Systemdialog folgen.
-4. Die App anschließend mit dem Koffer-Symbol im Arbeits-Tab des Launchers öffnen.
+4. Die App anschließend über **Arbeitsprofil öffnen** oder direkt im Arbeitsprofil öffnen. Das funktioniert unabhängig davon, ob der Launcher einen Arbeits-Tab anzeigt.
 5. **WhatsApp Business installieren** auswählen und den Anmeldeschritten im Play Store folgen.
 6. Die offizielle WhatsApp-Business-App installieren und die gewünschte Nummer registrieren.
 7. Nachrichten in WhatsApp Business lesen und dort mit Text antworten.
 
-Ist das Arbeitsprofil pausiert, muss es im Arbeits-Tab des Launchers aktiviert werden. Danach kann die App über **Status aktualisieren** den neuen Zustand erkennen.
+Ist das Arbeitsprofil pausiert, aktiviere es in den Arbeitsprofil-Einstellungen oder im Arbeits-Tab des Launchers. Danach kann die App über **Status aktualisieren** den neuen Zustand erkennen.
 
 ## Datenschutz und Berechtigungen
 

@@ -42,6 +42,19 @@ class SandboxSnapshotTest {
     }
 
     @Test
+    fun `paused work profile still offers opening sandbox`() {
+        val snapshot = snapshot(
+            managedUsersSupported = true,
+            hasWorkProfile = true,
+            hasSandboxApp = false,
+            whatsAppInstalled = true,
+            whatsAppLaunchable = false
+        )
+
+        assertEquals(SandboxAction.OPEN_SANDBOX, snapshot.primaryAction())
+    }
+
+    @Test
     fun `profile owner opens installed WhatsApp`() {
         val snapshot = snapshot(
             managedUsersSupported = true,

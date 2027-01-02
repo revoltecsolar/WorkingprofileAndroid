@@ -26,6 +26,6 @@ fun SandboxSnapshot.primaryAction(): SandboxAction = when {
     !managedUsersSupported -> SandboxAction.NONE
     !hasWorkProfile -> SandboxAction.PROVISION
     whatsAppLaunchable -> SandboxAction.OPEN_WHATSAPP
-    hasSandboxApp -> SandboxAction.OPEN_SANDBOX
+    hasWorkProfile -> SandboxAction.OPEN_SANDBOX
     else -> SandboxAction.NONE
 }

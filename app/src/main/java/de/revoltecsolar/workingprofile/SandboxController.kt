@@ -1,6 +1,7 @@
 package de.revoltecsolar.workingprofile
 
 import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherActivityInfo
@@ -34,9 +35,7 @@ class SandboxController(context: Context) {
             null
         }
         val crossProfileWhatsAppInstalled = workProfiles.any { profile ->
-            runCatching {
-                launcherApps.isPackageEnabled(WHATSAPP_BUSINESS_PACKAGE, profile)
-            }.getOrDefault(false)
+            isPackageEnabled(WHATSAPP_BUSINESS_PACKAGE, profile)
         }
         val localWhatsAppInstalled = managedProfile && isPackageInstalled(WHATSAPP_BUSINESS_PACKAGE)
 
@@ -45,7 +44,9 @@ class SandboxController(context: Context) {
             isManagedProfile = managedProfile,
             isProfileOwner = profileOwner,
             hasWorkProfile = workProfiles.isNotEmpty(),
-            hasSandboxApp = !managedProfile && findActivity(appContext.packageName, workProfiles) != null,
+            hasSandboxApp = !managedProfile && workProfiles.any { profile ->
+                isPackageEnabled(appContext.packageName, profile)
+            },
             whatsAppInstalled = localWhatsAppInstalled || crossProfileWhatsAppInstalled,
             whatsAppLaunchable = localWhatsAppIntent != null || crossProfileWhatsApp != null,
             canInstallWhatsApp = managedProfile && profileOwner && storeIntent() != null
@@ -81,9 +82,9 @@ class SandboxController(context: Context) {
 
     fun launchSandboxApp(): Boolean {
         if (userManager.isManagedProfile) return false
-        val target = findActivity(appContext.packageName, accessibleWorkProfiles())
-            ?: return false
-        return startCrossProfileActivity(target)
+        val profile = accessibleWorkProfiles().firstOrNull() ?: return false
+        val component = ComponentName(appContext, MainActivity::class.java)
+        return startCrossProfileActivity(component, profile)
     }
 
     fun openWhatsAppStoreListing(): Boolean {
@@ -97,7 +98,7 @@ class SandboxController(context: Context) {
     }
 
     private fun accessibleWorkProfiles(): List<UserHandle> = runCatching {
-        launcherApps.profiles.filter { it != Process.myUserHandle() }
+        userManager.userProfiles.filter { it != Process.myUserHandle() }
     }.getOrDefault(emptyList())
 
     private fun findActivity(
@@ -115,14 +116,21 @@ class SandboxController(context: Context) {
         return null
     }
 
-    private fun startCrossProfileActivity(target: CrossProfileActivity): Boolean = runCatching {
+    private fun startCrossProfileActivity(target: CrossProfileActivity): Boolean =
+        startCrossProfileActivity(target.activity.componentName, target.user)
+
+    private fun startCrossProfileActivity(component: ComponentName, user: UserHandle): Boolean = runCatching {
         launcherApps.startMainActivity(
-            target.activity.componentName,
-            target.user,
+            component,
+            user,
             null,
             null
         )
     }.isSuccess
+
+    private fun isPackageEnabled(packageName: String, profile: UserHandle): Boolean = runCatching {
+        launcherApps.isPackageEnabled(packageName, profile)
+    }.getOrDefault(false)
 
     private fun storeIntent(): Intent? {
         val marketIntent = Intent(
